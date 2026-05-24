@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SynentFlow - Premium Task Management Dashboard</title>
+  <meta name="description" content="Manage your daily productivity with SynentFlow, a high-fidelity, dark-themed glassmorphic task management application built with smooth micro-interactions, active stats, synthesized audio feedback, and secure local storage persistence.">
+  
+  <!-- Modern Geometric Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- External Glassmorphic CSS Styling -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- External Javascript State, Audio Synth & Event Controllers -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Orbiting Multi-Layer Cosmic Glow Bubbles -->
+  <div class="glass-blob-wrapper" aria-hidden="true">
+    <div class="glass-blob blob-purple"></div>
+    <div class="glass-blob blob-cyan"></div>
+    <div class="glass-blob blob-pink"></div>
+    <div class="glass-blob blob-indigo"></div>
+  </div>
+
+  <!-- App Wrapper Container -->
+  <main class="app-container">
+    
+    <!-- Header Block with Logo and Interactive Sound Controls -->
+    <header>
+      <div class="brand">
+        <div class="logo-glow" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          </svg>
+        </div>
+        <h1 id="app-title">SynentFlow</h1>
+      </div>
+      
+      <div class="header-controls">
+        <!-- Mechanical Sound Synth Switcher -->
+        <button class="btn-sound" id="btn-sound" aria-label="Mute sound effects">
+          <svg viewBox="0 0 24 24">
+            <!-- Audio Speaker Body -->
+            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+            <!-- Animated Sound waves inside SVG -->
+            <path class="sound-wave-line" d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+          </svg>
+        </button>
+        <span class="version-tag">v2.0.0</span>
+      </div>
+    </header>
+
+    <!-- Interactive Progress Card -->
+    <section class="stats-card" aria-label="Progress Statistics">
+      <div class="stats-header">
+        <span class="stats-title">Weekly Efficiency</span>
+        <span class="stats-counter" id="progress-text" aria-live="polite">0 of 0 completed</span>
+      </div>
+      
+      <!-- Glowing Progress Bar -->
+      <div class="progress-bar-wrapper">
+        <div class="progress-bar-fill" id="progress-bar" style="width: 0%;" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+      </div>
+
+      <!-- Quick Metrics Grid -->
+      <div class="stats-grid">
+        <div class="stat-badge">
+          <div class="stat-badge-icon pending" aria-hidden="true"></div>
+          <div class="stat-badge-details">
+            <span class="stat-badge-value" id="stats-pending">0</span>
+            <span class="stat-badge-label">Active Goals</span>
+          </div>
+        </div>
+        <div class="stat-badge">
+          <div class="stat-badge-icon completed" aria-hidden="true"></div>
+          <div class="stat-badge-details">
+            <span class="stat-badge-value" id="stats-completed">0</span>
+            <span class="stat-badge-label">Accomplished</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Task Input Form -->
+    <section aria-label="Create Task">
+      <form class="input-form" id="task-form" onsubmit="event.preventDefault();">
+        <div class="input-container">
+          <input 
+            type="text" 
+            id="task-input" 
+            class="task-input" 
+            placeholder="What's your next priority..." 
+            maxlength="120"
+            autocomplete="off"
+            required
+            aria-label="New task content"
+          >
+        </div>
+        <button type="submit" class="btn-add" id="btn-submit" aria-label="Add new task">
+          <svg viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          Add Task
+        </button>
+      </form>
+    </section>
+
+    <!-- Task Filter Panel -->
+    <nav class="filters-container" aria-label="Task Status Filters">
+      <button class="filter-btn active" data-filter="all" id="filter-all" aria-selected="true" role="tab">
+        All <span class="filter-count" id="count-all">0</span>
+      </button>
+      <button class="filter-btn" data-filter="pending" id="filter-pending" aria-selected="false" role="tab">
+        Pending <span class="filter-count" id="count-pending">0</span>
+      </button>
+      <button class="filter-btn" data-filter="completed" id="filter-completed" aria-selected="false" role="tab">
+        Completed <span class="filter-count" id="count-completed">0</span>
+      </button>
+    </nav>
+
+    <!-- Task Cards Container -->
+    <section aria-label="Tasks List">
+      <div class="task-list-wrapper">
+        <ul class="task-list" id="task-list">
+          <!-- Dynamic Task Cards Rendered Here -->
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Container for Toasts -->
+  <div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+</body>
+</html>
