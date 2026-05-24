@@ -1,0 +1,1090 @@
+/* ==========================================================================
+   1. EXQUISITE DESIGN SYSTEM & DESIGN TOKENS
+   ========================================================================== */
+:root {
+  --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Cosmic Glass Color Palette */
+  --bg-dark: #070913;
+  --bg-card: rgba(15, 22, 42, 0.55);
+  --bg-card-hover: rgba(22, 34, 64, 0.7);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glass-hover: rgba(255, 255, 255, 0.16);
+  --border-glass-focus: rgba(168, 85, 247, 0.5);
+  
+  /* Text Contrast Hierarchy */
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #64748b;
+  
+  /* Premium Vibrant Gradients */
+  --gradient-accent: linear-gradient(135deg, #c084fc 0%, #6366f1 50%, #38bdf8 100%);
+  --gradient-accent-hover: linear-gradient(135deg, #d8b4fe 0%, #818cf8 50%, #7dd3fc 100%);
+  --gradient-text: linear-gradient(135deg, #f472b6 0%, #c084fc 50%, #38bdf8 100%);
+  --gradient-progress: linear-gradient(90deg, #ec4899 0%, #8b5cf6 50%, #06b6d4 100%);
+  --gradient-delete: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  --gradient-toast-add: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
+  --gradient-toast-complete: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(56, 189, 248, 0.15) 100%);
+  
+  /* Glowing Neon Shadows */
+  --glow-neon-purple: 0 0 20px rgba(168, 85, 247, 0.35);
+  --glow-neon-cyan: 0 0 20px rgba(6, 182, 212, 0.35);
+  --glow-card: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 80px rgba(99, 102, 241, 0.08);
+  --glow-input-focus: 0 0 25px rgba(99, 102, 241, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  
+  /* Sophisticated Physics Easings */
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-elastic: all 0.55s cubic-bezier(0.34, 1.65, 0.45, 1);
+  --transition-ripple: width 0.7s ease-out, height 0.7s ease-out, opacity 0.7s ease-out;
+}
+
+/* Reset & Scroll Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-dark);
+  color: var(--color-text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==========================================================================
+   2. ORBITING MULTI-LAYER COSMIC GLOW BUBBLES
+   ========================================================================== */
+.glass-blob-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.glass-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.23;
+  mix-blend-mode: screen;
+}
+
+.blob-purple {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+  top: -150px;
+  left: -100px;
+  animation: floatOrb1 26s infinite alternate ease-in-out;
+}
+
+.blob-cyan {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+  bottom: -120px;
+  right: -80px;
+  animation: floatOrb2 22s infinite alternate ease-in-out;
+}
+
+.blob-pink {
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, #ec4899 0%, transparent 70%);
+  top: 35%;
+  right: -50px;
+  animation: floatOrb3 20s infinite alternate ease-in-out;
+}
+
+.blob-indigo {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+  bottom: 40%;
+  left: -120px;
+  animation: floatOrb4 24s infinite alternate ease-in-out;
+}
+
+@keyframes floatOrb1 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate(120px, 90px) scale(1.2) rotate(180deg); }
+}
+
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1.1) rotate(0deg); }
+  100% { transform: translate(-100px, -110px) scale(0.85) rotate(-180deg); }
+}
+
+@keyframes floatOrb3 {
+  0% { transform: translate(0, 0) scale(0.9) rotate(0deg); }
+  100% { transform: translate(-80px, 60px) scale(1.15) rotate(120deg); }
+}
+
+@keyframes floatOrb4 {
+  0% { transform: translate(0, 0) scale(1.15) rotate(0deg); }
+  100% { transform: translate(110px, -80px) scale(0.9) rotate(-120deg); }
+}
+
+/* ==========================================================================
+   3. EXTRAORDINARY GLASSMORPHIC CONTAINER
+   ========================================================================== */
+.app-container {
+  background: var(--bg-card);
+  backdrop-filter: blur(28px) saturate(210%);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  width: 100%;
+  max-width: 600px;
+  border-radius: 28px;
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--glow-card);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  transition: var(--transition-smooth);
+}
+
+/* Animated Neon Edge Shimmer Effect */
+.app-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 200%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), var(--color-text-muted), rgba(255, 255, 255, 0.25), transparent);
+  animation: shineReflection 7s infinite linear;
+}
+
+@keyframes shineReflection {
+  0% { left: -150%; }
+  100% { left: 150%; }
+}
+
+/* Header & Toggle Controls */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-glow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--gradient-accent);
+  box-shadow: var(--glow-neon-purple);
+  transition: var(--transition-elastic);
+}
+
+.logo-glow:hover {
+  transform: rotate(10deg) scale(1.08);
+}
+
+.logo-glow svg {
+  width: 22px;
+  height: 22px;
+  fill: #ffffff;
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Controls Wrapper (Sound + Tag) */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Audio Toggle Button with visual wave pulses */
+.btn-sound {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--color-text-secondary);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+  position: relative;
+  outline: none;
+}
+
+.btn-sound:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-text-primary);
+  transform: scale(1.05);
+}
+
+.btn-sound:active {
+  transform: scale(0.95);
+}
+
+.btn-sound svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  transition: var(--transition-smooth);
+}
+
+.btn-sound.muted svg {
+  color: var(--color-text-muted);
+}
+
+/* Sound wave icon lines */
+.sound-wave-line {
+  transform-origin: bottom;
+  animation: bounceWave 1.2s infinite ease-in-out alternate;
+  display: inline-block;
+}
+
+@keyframes bounceWave {
+  0% { transform: scaleY(0.4); }
+  100% { transform: scaleY(1.1); }
+}
+
+.version-tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.6px;
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================================================
+   4. STATS SUMMARY CARD & DYNAMIC RING GLOW
+   ========================================================================== */
+.stats-card {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--border-glass);
+  border-radius: 22px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Internal glass reflection card */
+.stats-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+.stats-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(192, 132, 252, 0.12);
+  border: 1px solid rgba(192, 132, 252, 0.3);
+  padding: 4px 12px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(192, 132, 252, 0.1);
+  letter-spacing: 0.5px;
+}
+
+/* Glowing Progress Bar */
+.progress-bar-wrapper {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-progress);
+  border-radius: 99px;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+  transition: width 0.75s cubic-bezier(0.34, 1.65, 0.45, 1);
+  position: relative;
+}
+
+/* Sparkle flare on the progress edge */
+.progress-bar-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  background: #ffffff;
+  filter: blur(2px);
+  opacity: 0.8;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.stat-badge {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition-smooth);
+}
+
+.stat-badge:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.stat-badge-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.stat-badge-icon.pending { background: #c084fc; box-shadow: 0 0 10px #c084fc; }
+.stat-badge-icon.completed { background: #06b6d4; box-shadow: 0 0 10px #06b6d4; }
+
+.stat-badge-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-badge-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-badge-label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* ==========================================================================
+   5. ADVANCED FORM CONTAINER & NEON FOCUS SHIMMER
+   ========================================================================== */
+.input-form {
+  display: flex;
+  gap: 14px;
+  position: relative;
+  z-index: 10;
+}
+
+.input-container {
+  position: relative;
+  flex-grow: 1;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-glass);
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+}
+
+/* Expanding Neon Line beneath input on Focus */
+.input-container::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 0%;
+  height: 2px;
+  background: var(--gradient-accent);
+  transition: var(--transition-smooth);
+  border-radius: 99px;
+  transform: translateX(-50%);
+}
+
+.input-container:focus-within {
+  border-color: var(--border-glass-focus);
+  box-shadow: var(--glow-input-focus);
+}
+
+.input-container:focus-within::after {
+  width: 90%;
+}
+
+.task-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text-primary);
+  padding: 18px 24px;
+  font-family: var(--font-primary);
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+
+.task-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Extraordinarily Add Button */
+.btn-add {
+  background: var(--gradient-accent);
+  border: none;
+  border-radius: 18px;
+  color: #ffffff;
+  padding: 0 28px;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35);
+  transition: var(--transition-elastic);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-add::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: 0.5s;
+}
+
+.btn-add:hover::before {
+  left: 100%;
+  transition: 0.6s ease-in-out;
+}
+
+.btn-add:hover {
+  background: var(--gradient-accent-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(99, 102, 241, 0.55), 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+.btn-add:active {
+  transform: translateY(1px) scale(0.96);
+}
+
+.btn-add svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  fill: none;
+  transition: var(--transition-elastic);
+}
+
+.btn-add:hover svg {
+  transform: rotate(90deg) scale(1.1);
+}
+
+/* ==========================================================================
+   6. PREMIUM FILTER TABS
+   ========================================================================== */
+.filters-container {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 5px;
+  border-radius: 16px;
+}
+
+.filter-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text-secondary);
+  font-family: var(--font-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+}
+
+.filter-btn:hover {
+  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.filter-btn.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.15), 0 4px 15px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.filter-count {
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-secondary);
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+  transition: var(--transition-smooth);
+}
+
+.filter-btn.active .filter-count {
+  background: rgba(168, 85, 247, 0.25);
+  color: #d8b4fe;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
+}
+
+/* ==========================================================================
+   7. EXTRAORDINARY TASK CARD ITEMS
+   ========================================================================== */
+.task-list-wrapper {
+  max-height: 400px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  padding-right: 6px;
+}
+
+/* Custom Scrollbar */
+.task-list-wrapper::-webkit-scrollbar {
+  width: 5px;
+}
+
+.task-list-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.task-list-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+}
+
+.task-list-wrapper::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.task-item {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--border-glass);
+  border-radius: 20px;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  animation: taskSlideIn 0.5s cubic-bezier(0.34, 1.65, 0.45, 1) forwards;
+  transition: var(--transition-smooth);
+}
+
+.task-item:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-glass-hover);
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 15px rgba(99, 102, 241, 0.1);
+}
+
+@keyframes taskSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Exit Keyframes Swipe & Collapse */
+.task-item.task-exit {
+  animation: taskSwipeExit 0.45s cubic-bezier(0.36, -0.07, 0.19, 0.97) forwards;
+  pointer-events: none;
+}
+
+@keyframes taskSwipeExit {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+    max-height: 90px;
+    margin-bottom: 14px;
+    padding-top: 16px;
+    padding-bottom: 16px;
+    border-width: 1px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85) translateX(60px);
+    max-height: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+    margin-top: 0;
+  }
+}
+
+/* Water Ripple Wave Animation Element */
+.task-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(168, 85, 247, 0.2);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  animation: taskRippleAnimation 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes taskRippleAnimation {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.6;
+  }
+  100% {
+    width: 600px;
+    height: 600px;
+    opacity: 0;
+  }
+}
+
+.task-item-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-grow: 1;
+  z-index: 2;
+}
+
+/* Exquisite Checkbox */
+.custom-checkbox {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition-elastic);
+  position: relative;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.task-item:hover .custom-checkbox {
+  border-color: #c084fc;
+  transform: scale(1.08);
+}
+
+.custom-checkbox svg {
+  width: 12px;
+  height: 10px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.task-text {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  transition: var(--transition-smooth);
+  line-height: 1.4;
+  position: relative;
+  word-break: break-word;
+}
+
+/* Strikethrough draw path animation */
+.task-text::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-text-muted) 0%, transparent 100%);
+  transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Completed Card Modifiers */
+.task-item.completed {
+  background: rgba(255, 255, 255, 0.005);
+  border-color: rgba(255, 255, 255, 0.02);
+}
+
+.task-item.completed:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.task-item.completed .custom-checkbox {
+  background: var(--gradient-accent);
+  border-color: transparent;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+}
+
+.task-item.completed .custom-checkbox svg {
+  stroke-dashoffset: 0;
+}
+
+.task-item.completed .task-text {
+  color: var(--color-text-muted);
+}
+
+.task-item.completed .task-text::after {
+  width: 100%;
+}
+
+/* Slid-out Delete Button (Hover-Revealed) */
+.btn-delete {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-elastic);
+  opacity: 0;
+  transform: translateX(12px);
+  z-index: 5;
+}
+
+.task-item:hover .btn-delete {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.btn-delete:hover {
+  background: rgba(244, 63, 94, 0.12);
+  color: #f43f5e;
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.2);
+  transform: scale(1.08) rotate(5deg);
+}
+
+.btn-delete:active {
+  transform: scale(0.92);
+}
+
+.btn-delete svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ==========================================================================
+   8. EMBELLISHED SVG EMPTY STATES
+   ========================================================================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 24px;
+  text-align: center;
+  animation: taskSlideIn 0.6s ease forwards;
+}
+
+.empty-illustration {
+  width: 140px;
+  height: 140px;
+  margin-bottom: 22px;
+  opacity: 0.9;
+  position: relative;
+}
+
+/* Custom illustration floaters */
+.floating-shape {
+  animation: floatEffect 4.5s ease-in-out infinite alternate;
+}
+
+.sparkle {
+  animation: pulseEffect 2.5s infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes floatEffect {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); }
+  100% { transform: translateY(-12px) rotate(6deg) scale(1.03); }
+}
+
+@keyframes pulseEffect {
+  0% { opacity: 0.2; transform: scale(0.75); }
+  100% { opacity: 1; transform: scale(1.15); }
+}
+
+.empty-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+
+.empty-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  max-width: 280px;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   9. HIGH-FIDELITY NEON TOAST CARDS
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 999;
+  pointer-events: none;
+  max-width: 320px;
+  width: calc(100vw - 48px);
+}
+
+.toast {
+  background: rgba(10, 15, 30, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--border-glass);
+  color: var(--color-text-primary);
+  padding: 14px 22px;
+  border-radius: 18px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65), 0 0 20px rgba(99, 102, 241, 0.05);
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  animation: toastSlideEnter 0.45s cubic-bezier(0.34, 1.65, 0.45, 1) forwards;
+  transition: var(--transition-smooth);
+}
+
+@keyframes toastSlideEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.9) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+.toast.toast-exit {
+  opacity: 0;
+  transform: translateY(-15px) scale(0.92);
+}
+
+/* Custom Glass Toast Indicators */
+.toast-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.toast.toast-add {
+  border-color: rgba(168, 85, 247, 0.25);
+  background: var(--gradient-toast-add);
+  box-shadow: 0 10px 30px rgba(168, 85, 247, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.toast.toast-add .toast-icon { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; }
+
+.toast.toast-complete {
+  border-color: rgba(6, 182, 212, 0.25);
+  background: var(--gradient-toast-complete);
+  box-shadow: 0 10px 30px rgba(6, 182, 212, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.toast.toast-complete .toast-icon { background: rgba(6, 182, 212, 0.2); color: #22d3ee; }
+
+.toast.toast-delete {
+  border-color: rgba(244, 63, 94, 0.25);
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.12) 0%, rgba(225, 29, 72, 0.12) 100%);
+  box-shadow: 0 10px 30px rgba(244, 63, 94, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.toast.toast-delete .toast-icon { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+
+.toast-icon svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  fill: none;
+}
+
+/* ==========================================================================
+   10. MOBILE & TABLET MEDIA ADAPTATIONS
+   ========================================================================== */
+@media (max-width: 580px) {
+  body {
+    padding: 16px 12px;
+  }
+  
+  .app-container {
+    padding: 24px 20px;
+    gap: 20px;
+    border-radius: 24px;
+  }
+
+  /* Toasts stack center-top on mobile */
+  .toast-container {
+    top: 16px;
+    right: 50%;
+    transform: translateX(50%);
+    max-width: calc(100vw - 32px);
+  }
+
+  h1 {
+    font-size: 1.45rem;
+  }
+
+  .logo-glow {
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo-glow svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .stats-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .stat-badge {
+    padding: 10px 14px;
+  }
+
+  .input-form {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-add {
+    padding: 16px;
+    justify-content: center;
+    width: 100%;
+    border-radius: 16px;
+  }
+
+  .task-item {
+    padding: 14px 16px;
+    gap: 14px;
+    border-radius: 16px;
+  }
+
+  .task-text {
+    font-size: 0.94rem;
+  }
+
+  .btn-delete {
+    opacity: 1;
+    transform: translateX(0); /* Always slide-in on mobile */
+  }
+}
